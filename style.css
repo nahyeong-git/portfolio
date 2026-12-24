@@ -1,5 +1,17 @@
 /* ✦ 글꼴 설정 — 여기서 용도별 글꼴을 교체하세요. 글꼴 파일 연결은 main.js 맨 위에 있습니다. */
 :root{
+ /* ✦ 색상 설정 — 아래 색상 코드를 바꾸면 양쪽 내지에 함께 적용됩니다. */
+ --paper-color:#f9faf7;    /* 종이 바탕 */
+ --ink:#16345b;            /* 내지 본문 */
+ --heading:#205698;        /* Profile, Education, Skills, Experience */
+ --secondary:#45638a;      /* 날짜와 보조 글씨 */
+ --works-title:#225495;    /* Selected Works */
+ --track-text:#183e71;     /* 목차 항목 */
+ --track-line:#638cc472;   /* 목차 구분선 */
+ --ornament:#639bd5;       /* 내지의 가는 별빛 선 */
+ --cover-text:#fff;        /* 표지 글자 */
+ /* ✦ 내지 이미지 경로는 main.js 상단의 images에서 교체하세요. */
+ /* ✦ 글꼴 설정 */
  --sans:'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif; /* 한글·영문 내지, 목차, 표지 이름 */
  --serif:'Cormorant Garamond',serif; /* 상단 메뉴, Click to open, 상세 제목 */
  --cover-font:'Pinyon Script',cursive; /* 표지 Portfolio */
@@ -35,10 +47,13 @@ main[data-page="0"]{--size:min(61svh,58vw)}
 main:not([data-page="0"]) .outer,[data-page="3"] .inner{transform:rotateY(-180deg)}
 [data-page="3"] .inner{z-index:4;transition:transform var(--turn)}
 [data-page="0"] .inner{transition:transform var(--turn)}
-.paper{background:linear-gradient(#b8ddf8,#e3f2fd 17%,#fafaf9 38%);color:#253449;backface-visibility:hidden;pointer-events:auto;text-align:left;font:var(--text-weight) 2.85cqw/1.45 var(--sans);box-shadow:inset 7cqw 0 8cqw -9cqw #172d5377}
+.paper{background:var(--paper-color) var(--right-page) center/100% 100% no-repeat;background-blend-mode:multiply;color:var(--ink);backface-visibility:hidden;pointer-events:auto;text-align:left;font:var(--text-weight) 2.85cqw/1.45 var(--sans);box-shadow:inset 7cqw 0 8cqw -9cqw #172d5377}
 .paper[inert]{pointer-events:none}
-.paper.back{transform:rotateY(180deg);box-shadow:inset -7cqw 0 8cqw -9cqw #172d5377}
-#cover{background:var(--cover) center/cover;color:white;text-align:center;box-shadow:1.4cqw 0 2.4cqw #0005,inset 0 0 1px 1px #ffffff66}
+.paper.back{background-image:var(--left-page);transform:rotateY(180deg);box-shadow:inset -7cqw 0 8cqw -9cqw #172d5377}
+.paper:where(:not(#cover))::before{content:'';position:absolute;pointer-events:none;right:4%;top:3%;width:16%;aspect-ratio:1;background:var(--ornament);mask:url('/starlight.svg') center/contain no-repeat;opacity:.55}
+.profile.paper::before{width:41%;top:11%;right:7%}
+.art.paper::before{width:29%;top:5%;right:12%}
+#cover{background:var(--cover) center/cover;background-blend-mode:normal;color:var(--cover-text);text-align:center;box-shadow:1.4cqw 0 2.4cqw #0005,inset 0 0 1px 1px #ffffff66}
 #cover:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#0002,transparent .7%,#fff3 1.1%,#16336d33 1.5%,transparent 2.2%)}
 #cover.printed>*{display:none}
 strong{position:absolute;top:10%;left:0;width:100%;font:21cqw var(--cover-font);text-shadow:0 1px 6px #3364ad50}
@@ -55,28 +70,28 @@ strong{position:absolute;top:10%;left:0;width:100%;font:21cqw var(--cover-font);
 .side:hover{color:white}
 .next{inset:10% 0 0 50%;text-align:right}
 [data-page="0"] .side{opacity:0}
-.paper h2{margin:0;font-size:4.25cqw;line-height:1.1;font-weight:var(--heading-weight);letter-spacing:-.025em;color:#203d60}
+.paper h2{margin:0;font-size:3.75cqw;line-height:1.1;font-weight:var(--heading-weight);letter-spacing:-.025em;color:var(--heading)}
 .profile,.bio{display:flex;flex-direction:column;cursor:pointer}
-.profile{padding:9% 11%;font-size:3.25cqw;line-height:1.75}
-.profile img{width:27cqw;height:34.8cqw;object-fit:cover;margin:4.2cqw 0 4.5cqw}
-.profile div:first-of-type{font-weight:650;font-size:3.6cqw}
+.profile{padding:14% 15%;font-size:3cqw;line-height:1.9}
+.profile img{width:20cqw;height:25.72cqw;object-fit:cover;margin:5cqw 0 6cqw}
+.profile .name{font-weight:650;font-size:3.5cqw}
 .profile span{margin-left:3cqw;font-weight:500}
-.profile div+div{margin-top:4cqw}
+.profile div+div{margin-top:5cqw}
 .profile a:hover,.profile a[href^="mailto"]{text-decoration:underline}
-.bio{justify-content:space-between;padding:6% 5% 5% 7%}
-.bio h2{margin-bottom:1.5cqw}
-.education>div>div,.tools>div,.experience>div>div{display:grid;grid-template-columns:29cqw 1fr;align-items:baseline}
+.bio{justify-content:space-between;padding:9% 9% 9% 10%;font-size:2.55cqw}
+.bio h2{margin-bottom:2cqw}
+.education>div>div,.tools>div,.experience>div>div{display:grid;grid-template-columns:25cqw 1fr;align-items:baseline}
 .education>div>div{grid-template-columns:1fr auto;line-height:1.7}
-.education small{color:#475c74;font-size:2.55cqw}
-.tools>div{grid-template-columns:32cqw 1fr;line-height:1.38;margin-bottom:.35cqw}
+.education small{color:var(--secondary);font-size:2.35cqw}
+.tools>div{line-height:1.55;margin-bottom:.25cqw}
 .tools b{font-weight:650}
-.experience>div{line-height:1.55;font-variant-numeric:tabular-nums}
-.experience span:first-child{color:#4e6076;font-size:2.65cqw}
+.experience>div{line-height:1.63;font-variant-numeric:tabular-nums}
+.experience span:first-child{color:var(--secondary);font-size:2.4cqw}
 .art{display:grid;place-items:center;text-align:center;pointer-events:none}
-.art span{font:500 15.5cqw/.97 var(--works-font);letter-spacing:-.045em;color:#294769}
-.list{padding:0 9%;display:grid;align-items:center}
-nav a{display:flex;align-items:center;gap:4%;height:13cqw;font-size:4cqw;font-weight:500;letter-spacing:-.02em;border-top:1px solid #2c56834d}
-nav a:last-child{border-bottom:1px solid #2c56834d}
+.art span{font:500 15.5cqw/.97 var(--works-font);letter-spacing:-.045em;color:var(--works-title)}
+.list{padding:0 9%;display:grid;align-items:center;color:var(--track-text)}
+nav a{display:flex;align-items:center;gap:4%;height:13cqw;font-size:4cqw;font-weight:500;letter-spacing:-.02em;border-top:1px solid var(--track-line)}
+nav a:last-child{border-bottom:1px solid var(--track-line)}
 nav em{font-style:normal;transition:transform .36s cubic-bezier(.2,.7,.25,1)}
 nav a:is(:hover,:focus-visible) em{transform:translateX(2.5cqw)}
 nav span,nav b{font:450 2.7cqw var(--sans)}
@@ -91,6 +106,10 @@ article h1{font-size:clamp(48px,8vw,140px);font-weight:500;margin:2vh 0 10vh;lin
 @media(max-width:720px) and (orientation:portrait){
  main,main[data-page="0"]{--size:min(56svh,78vw)}
  main[data-page="0"]{--size:64vw}
+ [data-page="2"] .bio{inset:-18% 0;font-size:3.25cqw;padding:10% 7%}
+ [data-page="2"] .bio h2{font-size:4.5cqw}
+ [data-page="2"] .experience span:first-child,[data-page="2"] .education small{font-size:2.9cqw}
+ [data-page="2"] .experience>div>div,[data-page="2"] .tools>div{grid-template-columns:27cqw 1fr}
  header{inset:3vh 6vw auto;font-size:19px}
  #album{transform:translateX(-4%)}
  [data-page="1"] #album{transform:translateX(50%)}
