@@ -1,4 +1,4 @@
-"""Repaint the booklet panorama from the original cover artwork."""
+"""Paint the booklet panorama and pearlescent disc."""
 import numpy as np
 from PIL import Image
 from scipy.ndimage import zoom, map_coordinates
@@ -43,3 +43,31 @@ paper=mix(paper,sky,cloud)
 paper+=grain[...,None]
 for u,v,s in [(.08,.92,.038),(.49,.974,.028),(.69,.934,.04),(1.42,.985,.02),(1.89,.955,.035)]:flare(paper,x,y,u,v,s)
 write(paper[:,:n],'left');write(paper[:,n:],'right')
+
+# Cloud-print CD: pearlescent swirls, soft arcs of light and a fine silver edge.
+y,x=np.mgrid[:n,:n].astype('f')/n
+X=x-.5;Y=y-.5;R=np.hypot(X,Y)*2;A=np.arctan2(Y,X)
+wash=texture(y,x)
+disc=np.zeros((*x.shape,3),dtype='f')+[122,175,218]
+disc+=wash[...,None]*[7,5,3]
+for u,v,w,h,tint in [(.75,.2,.23,.21,[247,238,237]),(.38,.84,.36,.14,[255,215,228]),(.25,.36,.25,.2,[201,237,254]),(.88,.51,.15,.19,[171,196,247]),(.55,.57,.24,.24,[209,246,250])]:
+    dist=((x-u)/w)**2+((y-v)/h)**2
+    disc=mix(disc,tint,np.exp(-dist*.8)*(.82+.12*wash))
+disc+=np.cos(A*5+R*2)[...,None]*[7,5,3]
+disc-=np.clip((R-.83)*5,0,1)[...,None]*[51,44,21]
+for u,v,r,start,end in [(.48,.44,.37,-1.96,.52),(.47,.47,.41,.24,2.55),(.51,.53,.38,2.5,4.55),(.58,.435,.28,-.58,1.37)]:
+    a=np.arctan2(y-v,x-u);a=np.where(a<start,a+np.pi*2,a)
+    p=np.clip((a-start)/(end-start),0,1)
+    d=np.abs(np.hypot(x-u,y-v)-r)
+    w=np.maximum(0,np.sin(p*np.pi))**1.4
+    disc+=((np.exp(-d*65)*.45+np.exp(-d/(.0006+.003*w)))*w)[...,None]*[105,86,77]
+for _ in range(195):
+    u,v=rng.random(2);s=rng.uniform(.0008,.003)
+    i,j=int(v*n),int(u*n);sl=np.s_[max(0,i-7):i+8,max(0,j-7):j+8]
+    disc[sl]+=np.exp(-((x[sl]-u)**2+(y[sl]-v)**2)/s**2)[...,None]*105
+for u,v,s in [(.816,.286,.158),(.736,.22,.032),(.885,.445,.043),(.829,.687,.078),(.58,.862,.04),(.32,.79,.109),(.18,.33,.07),(.42,.09,.02),(.674,.69,.027)]:
+    flare(disc,x,y,u,v,s,.27);flare(disc,x,y,u,v,s*.44,1.055)
+for rad,col in [(.977,[231,246,255]),(.981,[82,101,138]),(.988,[21,38,76]),(.992,[211,230,244]),(.997,[112,127,164])]:
+    disc[R>rad]=col
+disc+=rng.normal(0,3.4,x.shape)[...,None]
+write(disc,'disc')

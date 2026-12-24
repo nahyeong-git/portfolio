@@ -37,7 +37,7 @@ main[data-page="0"]{--size:min(61svh,58vw)}
 #album{width:var(--size);aspect-ratio:1;position:relative;container-type:inline-size;perspective:240cqw;transform:translateX(44%);transition:transform var(--turn),width var(--turn);pointer-events:none}
 [data-page="0"] #album{transform:translateX(-19%)}
 .disc{position:absolute;top:2%;left:16%;width:96%;aspect-ratio:1;border-radius:50%;background:var(--disc) center/cover;transition:transform var(--turn);box-shadow:0 0 1px #fff;pointer-events:auto;cursor:pointer}
-.disc i{position:absolute;inset:32%;border-radius:50%;background:radial-gradient(circle,#040406 14%,#eee 15%,#a3acba 17%,#ffffff52 18% 35%,#eef1fc 36%,#949eae 38%,#fff8 40% 62%,#fff 64%,#70788d 67%,#fff9 70%);box-shadow:0 0 0 .5cqw #ffffff78}
+.disc i{position:absolute;inset:34%;border-radius:50%;background:radial-gradient(circle,#040406 27%,#ebf4fb 28%,#a3acba 32%,#ffffffba 34%,#98e2ff 42%,#5097ce 58%,#203c69 59% 63%,#bccde5 64%,#314d71 66%);box-shadow:0 0 0 .25cqw #ffffff88}
 [data-page="0"] .disc{transform:translateX(27%)}
 [data-page="0"] #album:has(#cover:hover) .disc{transform:translateX(33%) rotate(9deg)}
 .leaf,.paper{position:absolute;inset:0}
