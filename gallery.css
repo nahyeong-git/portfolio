@@ -26,7 +26,7 @@
 .work-frame{position:relative;display:grid;place-items:center;aspect-ratio:16/9;background:#e9f0f4;color:#496172;border:0;overflow:hidden;text-align:center;font:450 clamp(.69rem,1.2vw,.88rem)/1.4 var(--sans)}
 .work-frame span{padding:8px}
 .work-frame img{display:block;width:100%;height:100%;object-fit:cover}
-.work-card:hover .work-frame,.work-card:focus-visible .work-frame{border-color:#698eab}
+.work-card > .work-frame:hover:has(img){box-shadow:inset 0 0 0 1px #698eab}
 .work-card:hover .work-name{text-decoration:underline;text-underline-offset:4px}
 body:has(#project-dialog[open]){overflow:hidden}
 #project-dialog{
