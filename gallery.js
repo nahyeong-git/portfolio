@@ -36,13 +36,32 @@ function openProject(project,trigger){
     anchor.textContent=project.link.label||'프로젝트 링크 열기'
     slot.append(anchor)
   }else{slot.textContent='프로젝트 링크 추가 예정'}
-  scroll.replaceChildren(...images(project.beforeLink,'상세 이미지 추가 예정'),slot,...images(project.afterLink,'상세 이미지 추가 예정'))
+  const content=[...images(project.beforeLink,'상세 이미지 추가 예정'),slot]
+  if(!project.video?.src || project.afterLink.length) content.push(...images(project.afterLink,'상세 이미지 추가 예정'))
+  if(project.video?.src){
+    const figure=document.createElement('figure')
+    figure.className='project-video'
+    const label=document.createElement('figcaption')
+    label.textContent=project.video.label || `${project.title} 영상`
+    const player=document.createElement('video')
+    player.controls=true;player.playsInline=true;player.preload='metadata'
+    player.width=project.video.width;player.height=project.video.height
+    player.setAttribute('aria-label',label.textContent)
+    player.src=project.video.src
+    figure.append(label,player)
+    content.push(figure)
+  }
+  if(project.afterVideo?.length){
+    content.push(...project.afterVideo.map(item=>frame(item.src,item.alt||project.title,'영상 아래 이미지 추가 예정')))
+  }
+  scroll.replaceChildren(...content)
   dialog.showModal()
   scroll.scrollTop=0
 }
 
 dialog.querySelector('button').onclick=()=>dialog.close()
 dialog.addEventListener('close',()=>{
+  scroll.querySelector('video')?.pause()
   scroll.replaceChildren()
   if(!gallery.hidden && openedFrom?.isConnected) openedFrom.focus({preventScroll:true})
 })
