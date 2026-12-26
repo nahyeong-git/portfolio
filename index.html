@@ -4,7 +4,7 @@
 <title>Kim Nahyeong — Portfolio 2027</title>
 <meta name="description" content="윤슬이 빛나는 앨범 속에 담은 2027 디자인 포트폴리오">
 <meta property="og:title" content="Kim Nahyeong — Portfolio 2027">
-<meta property="og:description" content="앨범을 펼쳐 프로필과 다섯 트랙의 작업을 만나보세요.">
+<meta property="og:description" content="앨범을 펼쳐 프로필과 세 트랙의 작업을 만나보세요.">
 <meta name="theme-color" content="#000000">
 <body>
 <header><span>2027</span><button id="home">Home</button><div id="social"></div></header>
@@ -24,5 +24,19 @@
  </div>
  <div id="caption" aria-live="polite"></div>
 </main>
-<article hidden><small></small><h1></h1><a href="#tracks">← Tracklist</a></article>
+<article id="work-gallery" hidden>
+ <div class="work-intro">
+  <div class="work-pager" role="navigation" aria-label="프로젝트 갤러리 순서">
+   <a class="work-prev"></a><span class="work-current" aria-current="page"></span><a class="work-next"></a>
+  </div>
+  <div class="work-heading"><span class="work-number" aria-hidden="true"></span><h1 tabindex="-1"></h1></div>
+ </div>
+ <div class="work-grid"></div>
+</article>
+<dialog id="project-dialog" aria-labelledby="project-title">
+ <div class="project-panel">
+  <div class="project-bar"><h2 id="project-title"></h2><button type="button" aria-label="상세 닫기" autofocus>×</button></div>
+  <div class="project-scroll" tabindex="0" role="region" aria-label="프로젝트 상세 이미지와 링크"></div>
+ </div>
+</dialog>
 <script type="module" src="/main.js"></script></body></html>
