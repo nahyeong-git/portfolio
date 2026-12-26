@@ -142,9 +142,6 @@ main.loading #album{transform:translateX(0) scale(.76)}
 .loading .disc{transform:translateX(91%) rotate(300deg);transition-duration:1.5s}
 progress{display:block;height:3px;width:150px;margin:8px auto;accent-color:#b3d8ff}
 .loading #caption{text-align:center}
-.detail{background:#fafaf8;color:#161616}
-article{min-height:100svh;padding:33svh 8vw 8vh}
-article h1{font-size:clamp(48px,8vw,140px);font-weight:500;margin:2vh 0 10vh;line-height:1}
 @media(max-width:720px) and (orientation:portrait){
  main,main[data-page="0"]{--size:min(56svh,78vw)}
  main[data-page="0"]{--size:64vw}
