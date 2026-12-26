@@ -23,7 +23,7 @@
 .work-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(30px,6vw,86px) clamp(12px,3.5vw,50px)}
 .work-card{min-width:0;width:100%;display:block;text-align:left;align-self:start}
 .work-name{display:block;margin-top:9px;font:550 clamp(.8rem,1.45vw,1.05rem)/1.35 var(--sans);overflow-wrap:anywhere}
-.work-frame{position:relative;display:grid;place-items:center;aspect-ratio:16/9;background:#e9f0f4;color:#496172;border:1px solid var(--gallery-line);overflow:hidden;text-align:center;font:450 clamp(.69rem,1.2vw,.88rem)/1.4 var(--sans)}
+.work-frame{position:relative;display:grid;place-items:center;aspect-ratio:16/9;background:#e9f0f4;color:#496172;border:0;overflow:hidden;text-align:center;font:450 clamp(.69rem,1.2vw,.88rem)/1.4 var(--sans)}
 .work-frame span{padding:8px}
 .work-frame img{display:block;width:100%;height:100%;object-fit:cover}
 .work-card:hover .work-frame,.work-card:focus-visible .work-frame{border-color:#698eab}
@@ -49,9 +49,13 @@ body:has(#project-dialog[open]){overflow:hidden}
 .project-bar button{flex:0 0 44px;height:44px;font:400 1.85rem/1 var(--sans);background:none;color:var(--gallery-muted)}
 .project-bar button:is(:hover,:focus-visible){color:var(--gallery-ink)}
 .project-scroll{overflow:auto;overscroll-behavior:contain;min-height:0;padding:clamp(12px,3vw,38px);flex:1}
-.project-scroll .work-frame{background:var(--project-placeholder);border-color:var(--gallery-line);color:var(--gallery-muted)}
+.project-scroll .work-frame{background:var(--project-placeholder);color:var(--gallery-muted)}
 .project-scroll .work-frame img{object-fit:contain}
 .project-scroll .work-frame+.work-frame{margin-top:12px}
 .project-link{margin-block:clamp(14px,3vw,32px);border-block:1px solid var(--gallery-line);padding:15px 0;text-align:center;font:500 .875rem var(--sans);color:var(--gallery-muted)}
 .project-link a{text-decoration:underline;text-underline-offset:4px}
+.project-video{margin:clamp(16px,3vw,36px) 0 0}
+.project-video figcaption{margin-bottom:10px;text-align:center;font:600 .9rem var(--sans)}
+.project-video video{display:block;width:min(100%,75dvh);height:auto;aspect-ratio:1;max-height:75dvh;margin-inline:auto;background:#111;object-fit:contain}
+.project-video + .work-frame{margin-top:0}
 @media(prefers-reduced-motion:reduce){#project-dialog[open],#project-dialog[open]::backdrop{animation:none}}
