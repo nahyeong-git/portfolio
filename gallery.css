@@ -1,10 +1,10 @@
 /* ✦ 프로젝트 내지와 팝업 색상 */
 .detail,#project-dialog{
- --gallery-paper:#fafaf8;
+ --gallery-paper:#f1fff7;
  --gallery-sky:#8fc2d6;
- --gallery-ink:#172f44;
+ --gallery-ink:#467199;
  --gallery-muted:#4b6374;
- --gallery-number:#252a30;
+ --gallery-number:#7d95ac;
  --gallery-line:#c6d1d9;
 }
 .detail{background:linear-gradient(180deg,var(--gallery-sky),var(--gallery-paper) clamp(300px,56vh,570px));color:var(--gallery-ink);color-scheme:light}

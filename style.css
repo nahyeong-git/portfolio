@@ -161,3 +161,12 @@ progress{display:block;height:3px;width:150px;margin:8px auto;accent-color:#b3d8
  main.loading #album{transform:translateX(-25%) scale(.56)}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.glint{display:none}}
+/* 프로젝트 내지 상단 메뉴 색상 */
+body.detail header {
+  color: #383838;
+}
+
+/* 프로젝트 내지 별 세 개 색상 */
+body.detail #social {
+  color: #383838;
+}
