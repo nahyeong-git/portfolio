@@ -19,9 +19,20 @@ const socials = [
 ]
 // ✦ 프로필과 이력 수정
 const profile = {name:'김나형', english:'Kim Na Hyeong', birth:'2004.03.12', phone:'010 2763 1130', email:'weiing0123@gmail.com',
- Education:[['아주대학교 디지털미디어학과','2027.08 졸업 예정'],['복수전공: 소프트웨어학과']],
- Experience:[['2026.12','교내 Media Day 우수상'],['2026.07 – 08','Minimum Studio 인턴'],['2026.06','Unity Studio Challenge 수상'],['2026.03 – 11','아주대 연구실 안전 서포터즈 홍보팀'],['2024.03 – 25.10','아주대 오케스트라 APO · Cello'],['2023.09 – 25.12','서브웨이 아르바이트'],['2023.03 – 24.12','아주대 3D 소학회 Artisan'],['2023.03 – 06','아주대 게임 소학회 TML']]}
-const tracks=['3D Artwork','2D Artwork','AI-Assisted Artwork','AI-Assisted Projects','Internship Experience']
+ Education:
+ [['아주대학교 디지털미디어학과','2027.08 졸업 예정'],['복수전공: 소프트웨어학과']],
+ Experience:
+ [['2026.12','교내 Media Day 우수상'],
+ ['2026.07 – 08','Minimum Studio 인턴 | 디자인'],
+ ['2026.06','Unity Studio Challenge 수상'],
+ ['2026.03 – 11','아주대 연구실 안전 서포터즈 홍보팀'],
+ ['2024.03 – 25.10','아주대 오케스트라 APO | Cello'],
+ ['2023.09 – 25.12','서브웨이 아르바이트'],
+ ['2023.03 – 24.12','아주대 3D 소학회 Artisan'],
+ ['2023.03 – 06','아주대 게임 소학회 TML']]}
+const tracks=
+['3D Artwork','2D Artwork','AI-Assisted Artwork','AI-Assisted Projects','Internship Experience']
+
 const $=s=>document.querySelector(s)
 const star='<svg width="18" height="22" viewBox="0 0 18 22" aria-hidden="true"><path fill="currentColor" d="M9 0Q10 10 18 11Q10 12 9 22Q8 12 0 11Q8 10 9 0Z"/></svg>'
 $('#social').innerHTML=socials.length?socials.map(s=>`<a href="${s.url}" target="_blank" rel="noopener"><img width="22" height="22" src="${s.logo}" alt="${s.name}"></a>`).join(''):star+star+star
@@ -31,7 +42,8 @@ $('.profile').innerHTML=`<h2>Profile</h2><img width="413" height="531" src="${im
  <div><div class="name">${profile.name}<span>${profile.english}</span></div><span class="birth">${profile.birth}</span></div>
  <div>P. <a href="tel:${profile.phone.replaceAll(' ','')}">${profile.phone}</a><br>E. <a href="mailto:${profile.email}">${profile.email}</a></div>`
 $('.bio').innerHTML=`<div class="education"><h2>Education</h2><div>${profile.Education.map(([school,date])=>`<div>${school}${date ? `<small>${date}</small>` : ''}</div>`).join('')}</div></div>
- <div class="skills"><h2>Skills</h2><div class="tools"><div><b>Programming</b>C, Python</div><div><b>Dev Tools</b>VS Code, Git</div><div><b>Design Tools</b><span>Photoshop, After Effects, Illustrator, Substance&nbsp;Painter, Premiere&nbsp;Pro, Blender, Figma</span></div></div></div>
+ <div class="skills">
+ <h2>Skills</h2><div class="tools"><div><b>Programming</b>C, Python</div><div><b>Dev Tools</b>VS Code, Git</div><div><b>Design Tools</b><span>Blender, Substance&nbsp;Painter, Photoshop, After Effects Illustrator, Premiere&nbsp;Pro, Figma</span></div></div></div>
  <div class="experience"><h2>Experience</h2><div>${profile.Experience.map(([date,work])=>`<div><span>${date}</span><span>${work}</span></div>`).join('')}</div></div>`
 $('nav').innerHTML=tracks.map((name,i)=>`<a href="#track-${i+1}"><span>0${i+1}</span><em>${name}</em><b>✧</b></a>`).join('')
 let page=0,timer
@@ -60,7 +72,23 @@ function turn(dir){
 $('#home').onclick=()=>{if(!location.hash)display();else go('')}
 $('.prev').onclick=()=>turn(-1)
 $('.next').onclick=$('#cover').onclick=()=>turn(1)
-$('#album').onclick=e=>{if(!e.target.closest('button,a')&&page<3)turn(1)}
+$('#album').onclick=e=>{
+  if(e.target.closest('button,a')) return;
+
+  const rect=$('#album').getBoundingClientRect();
+  const clickX=e.clientX-rect.left;
+
+  if(page===1){
+    if(clickX<rect.width/2) turn(-1);
+    else turn(1);
+  } else if(page===3){
+    if(clickX<rect.width/2) turn(-1);
+  } else if(page===0){
+    turn(1);
+  } else if(page===2){
+    turn(1);
+  }
+}
 caption.onclick=e=>{if(e.target.closest('button'))turn(1)}
 document.onkeydown=e=>{
  if(e.key==='ArrowRight')turn(1)

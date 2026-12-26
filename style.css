@@ -2,10 +2,10 @@
 :root{
  /* ✦ 색상 설정 — 아래 색상 코드를 바꾸면 양쪽 내지에 함께 적용됩니다. */
  --paper-color:#f9faf7;    /* 종이 바탕 */
- --ink:#325372;            /* 내지 본문 */
- --heading:#8fc2d6;        /* Profile, Education, Skills, Experience */
- --secondary:#3b556b;      /* 날짜와 보조 글씨 */
- --track-text:#325372;     /* 목차 항목 */
+ --ink:#467199;            /* 내지 본문 */
+ --heading:#467199;        /* Profile, Education, Skills, Experience */
+ --secondary:#7d95ac;      /* 날짜와 보조 글씨 */
+ --track-text:#467199;     /* 목차 항목 */
  --track-line:#8fc2d6;   /* 목차 구분선 */
  --ornament:#639bd5;       /* 내지의 가는 별빛 선 */
  /* ✦ 내지 이미지 경로는 main.js 상단의 images에서 교체하세요. */
@@ -52,7 +52,10 @@ border: 1px solid #7896b477;}
 .leaf,.paper{position:absolute;inset:0}
 .leaf{transform-origin:left center;transform-style:preserve-3d;transition:transform var(--turn)}
 .outer{z-index:3}
-.inner{z-index:2;transition:transform var(--turn),z-index 0s .6s}
+.inner{
+  z-index:2;
+  transition:transform var(--turn),z-index 0s .5s;
+}
 main:not([data-page="0"]) .outer,[data-page="3"] .inner{transform:rotateY(-180deg)}
 [data-page="3"] .inner{z-index:4;transition:transform var(--turn)}
 [data-page="0"] .inner{transition:transform var(--turn)}
@@ -78,9 +81,9 @@ strong{position:absolute;top:10%;left:0;width:100%;font:21cqw var(--cover-font);
 .side:hover{color:white}
 .next{inset:10% 0 0 50%;text-align:right}
 [data-page="0"] .side{opacity:0}
-.paper h2{margin:0;font-family: 'Abril Fatface', serif;font-size:3.5cqw;line-height:1.1;font-weight:var(--heading-weight);letter-spacing:-.025em;color:var(--heading)}
+.paper h2{margin:0;font-family: 'Abril Fatface', serif;font-size:4.0cqw;line-height:1.1;font-weight:var(--heading-weight);letter-spacing:-.025em;color:var(--heading)}
 .profile,.bio{display:flex;flex-direction:column;cursor:pointer}
-.profile{padding:14% 15%;font-size:3cqw;line-height:1.9}
+.profile{padding:14% 15%;font-size:2.5cqw;line-height:1.9}
 .profile img{width:20cqw;height:25.72cqw;object-fit:cover;margin:5cqw 0 6cqw}
 .profile .name{font-weight:600;font-size:2.5cqw}
 .profile .birth {
@@ -122,7 +125,7 @@ strong{position:absolute;top:10%;left:0;width:100%;font:21cqw var(--cover-font);
 .art span{font-family: 'Abril Fatface', serif;
   font-size: 9.0cqw;
   font-weight: 400;
-  line-height: .95;
+  line-height: 5;
   letter-spacing: -.045em;
   color: #8fc2d6;}
 .list{padding:0 9%;display:grid;align-items:center;color:var(--track-text)}
@@ -132,6 +135,9 @@ nav em{font-style:normal;transition:transform .36s cubic-bezier(.2,.7,.25,1)}
 nav a:is(:hover,:focus-visible) em{transform:translateX(2.5cqw)}
 nav span,nav b{font:450 3.5cqw var(--sans)}
 nav b{margin-left:auto}
+nav span {
+  color: #8fc2d6;
+}
 main.loading #album{transform:translateX(0) scale(.76)}
 .loading .disc{transform:translateX(91%) rotate(300deg);transition-duration:1.5s}
 progress{display:block;height:3px;width:150px;margin:8px auto;accent-color:#b3d8ff}
