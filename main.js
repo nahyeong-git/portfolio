@@ -10,7 +10,7 @@ import { showTrack } from './gallery.js'
 // ✦ 이미지 교체: public 폴더에 파일을 넣고 아래 이름을 변경하세요.
 // 글자까지 디자인된 표지라면 printedCover를 true로 변경하세요.
 const images = {
- cover:'/cover.webp', disc:'/disc.webp', portrait:'/portrait.png', printedCover:false,
+ cover:'/cover.webp', disc:'/disc.webp', printedCover:false,
  // ✦ 내지 이미지 교체: 이어지는 그림이라면 같은 크기로 반씩 잘라 두 파일을 넣으세요.
  'left-page':'/left.webp',   // 프로필 및 Selected Works 배경
  'right-page':'/right.webp', // 이력 및 목차 배경
@@ -38,9 +38,9 @@ const star='<svg width="18" height="22" viewBox="0 0 18 22" aria-hidden="true"><
 $('#social').innerHTML=socials.length?socials.map(s=>`<a href="${s.url}" target="_blank" rel="noopener"><img width="22" height="22" src="${assetPath(s.logo)}" alt="${s.name}"></a>`).join(''):star+star+star
 for(const key of ['cover','disc','left-page','right-page']) document.body.style.setProperty('--'+key,`url("${assetPath(images[key])}")`)
 $('#cover').classList.toggle('printed',images.printedCover)
-$('.profile').innerHTML=`<h2>Profile</h2><img width="413" height="531" src="${assetPath(images.portrait)}" alt="${profile.name}">
- <div><div class="name">${profile.name}<span>${profile.english}</span></div><span class="birth">${profile.birth}</span></div>
- <div>P. <a href="tel:${profile.phone.replaceAll(' ','')}">${profile.phone}</a><br>E. <a href="mailto:${profile.email}">${profile.email}</a></div>`
+$('.profile').innerHTML=`<h2>Profile</h2>
+  <div class="profile-identity"><div class="name">${profile.name}<span>${profile.english}</span></div><span class="birth">${profile.birth}</span></div>
+  <div class="profile-contact">P. <a href="tel:${profile.phone.replaceAll(' ','')}">${profile.phone}</a><br>E. <a href="mailto:${profile.email}">${profile.email}</a></div>`
 $('.bio').innerHTML=`<div class="education"><h2>Education</h2><div>${profile.Education.map(([school,date])=>`<div>${school}${date ? `<small>${date}</small>` : ''}</div>`).join('')}</div></div>
  <div class="skills">
  <h2>Skills</h2><div class="tools"><div><b>Programming</b>C, Python</div><div><b>Dev Tools</b>VS Code, Git</div><div><b>Design Tools</b><span>Blender, Substance&nbsp;Painter, Photoshop, After Effects Illustrator, Premiere&nbsp;Pro, Figma</span></div></div></div>
