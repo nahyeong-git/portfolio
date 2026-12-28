@@ -1,5 +1,5 @@
 export default {
-  base: '/portfolio/',
+  base: process.env.GITHUB_PAGES === 'true' ? '/portfolio/' : '/',
   server: {
     allowedHosts: true
   }

@@ -6,7 +6,7 @@ style.css 상단에서 글꼴과 굵기를 설정한다. 내지 산세리프는 
 트랙 선택 후 CD가 나오고 Artwork, Technical Projects, Experience 갤러리로 이동한다. 04·05 트랙은 projects.js에 주석 처리했다. 각 갤러리는 두 열이고, 작품을 누르면 상세 이미지와 링크를 세로로 보는 팝업이 열린다.
 projects.js에서 각 작품의 대표 이미지, 상세 이미지, 링크와 하단 영상을 편집한다. Fantasy Hero에는 첨부 대표·상세 이미지와 재생 가능한 영상을 넣었다. 영상 제목은 Turntable이며, afterVideo 배열에 넣은 이미지는 영상에 여백 없이 이어진다. 저장 데이터는 없다.
 배포 링크 미리보기 문구는 index.html, 800×400 이미지는 public/og.jpg에서 편집한다.
-GitHub Pages는 /portfolio/ 경로로 배포하며, 자바스크립트에서 public 파일을 불러올 때 import.meta.env.BASE_URL을 앞에 붙인다. 배포 워크플로는 .github/workflows/deploy.yml에 둔다.
+자바스크립트에서 public 파일을 불러올 때 import.meta.env.BASE_URL을 앞에 붙인다. 기본 빌드는 루트 경로이며, GitHub Pages 빌드만 GITHUB_PAGES=true로 /portfolio/ 경로를 쓴다.
 갤러리에서는 상단 Tracklist로 앨범의 목차에 돌아오고, 제목 위 번호로 인접 갤러리를 오간다. 프로젝트 이름은 구분용 대시 없이 왼쪽에 정렬한다. 대표 이미지에는 커서를 올렸을 때만 얇은 테두리가 나타난다. 하늘색과 팝업 모양은 gallery.css에서 편집한다.
 갤러리 번호는 제목보다 어둡고 채도가 낮다. 짙은 회색 배경과 밝은 글씨는 프로젝트 팝업에만 적용한다.
 새 증명사진을 작게 배치하고 첫 장 여백을 넓혔다. CD 별과 페이지 전환 나비 애니메이션은 삭제했다.
