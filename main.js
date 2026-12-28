@@ -21,7 +21,7 @@ const socials = [
   // {name:'Instagram', logo:'/instagram.svg', url:'https://www.instagram.com/계정명/'},
 ]
 // ✦ 프로필과 이력 수정
-const profile = {name:'김나형', english:'Kim Na Hyeong', birth:'2004.03.12', phone:'010 2763 1130', email:'weiing0123@gmail.com',
+const profile = {name:'김나형', english:'Kim Na Hyeong', birth:'2004.03.12', phone:'010 2763 1130', email:'nhyg737@gmail.com',
  Education:
  [['아주대학교 디지털미디어학과','2027.08 졸업 예정'],['복수전공: 소프트웨어학과']],
  Experience:
