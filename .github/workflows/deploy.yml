@@ -1,6 +1,9 @@
 name: Deploy Portfolio
 
 on:
+  push:
+    branches:
+      - feat/portfolio
   workflow_dispatch:
 
 permissions:

@@ -7,6 +7,7 @@ style.css 상단에서 글꼴과 굵기를 설정한다. 내지 산세리프는 
 projects.js에서 각 작품의 대표 이미지, 상세 이미지, 링크와 하단 영상을 편집한다. Fantasy Hero에는 첨부 대표·상세 이미지와 재생 가능한 영상을 넣었다. 영상 제목은 Turntable이며, afterVideo 배열에 넣은 이미지는 영상에 여백 없이 이어진다. 저장 데이터는 없다.
 배포 링크 미리보기 문구는 index.html, 800×400 이미지는 public/og.jpg에서 편집한다.
 자바스크립트에서 public 파일을 불러올 때 import.meta.env.BASE_URL을 앞에 붙인다. 기본 빌드는 루트 경로이며, GitHub Pages 빌드만 GITHUB_PAGES=true로 /portfolio/ 경로를 쓴다.
+feat/portfolio에 push하면 GitHub Pages가 자동으로 다시 배포된다.
 배포 용량을 위해 public의 WebP 이미지는 가로 최대 1920px, 품질 88로 최적화했다.
 갤러리에서는 상단 Tracklist로 앨범의 목차에 돌아오고, 제목 위 번호로 인접 갤러리를 오간다. 프로젝트 이름은 구분용 대시 없이 왼쪽에 정렬한다. 대표 이미지에는 커서를 올렸을 때만 얇은 테두리가 나타난다. 하늘색과 팝업 모양은 gallery.css에서 편집한다.
 갤러리 번호는 제목보다 어둡고 채도가 낮다. 짙은 회색 배경과 밝은 글씨는 프로젝트 팝업에만 적용한다.
