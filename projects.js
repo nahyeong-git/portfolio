@@ -56,7 +56,7 @@ export const tracks = [
 
     //패키지 디자인
     { title:'Package Design', 
-      cover:'/projects/Package-cover.webp', 
+      cover:'',
       beforeLink:[], 
       link:null, 
       afterLink:[] },
@@ -112,7 +112,7 @@ export const tracks = [
       afterLink:[] 
     },
     { title:'University Supporters - PR Team', 
-      cover:'/projects/PR-cover.webp', 
+      cover:'',
       beforeLink:[], 
       link:null, 
       afterLink:[] },
