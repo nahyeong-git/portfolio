@@ -84,7 +84,6 @@ strong{position:absolute;top:10%;left:0;width:100%;font:21cqw var(--cover-font);
 .paper h2{margin:0;font-family: 'Abril Fatface', serif;font-size:4.0cqw;line-height:1.1;font-weight:var(--heading-weight);letter-spacing:-.025em;color:var(--heading)}
 .profile,.bio{display:flex;flex-direction:column;cursor:pointer}
 .profile{padding:14% 15%;font-size:2.5cqw;line-height:1.9}
-.profile img{width:20cqw;height:25.72cqw;object-fit:cover;margin:5cqw 0 6cqw}
 .profile .name{font-weight:600;font-size:2.5cqw}
 .profile .birth {
   display: block;
