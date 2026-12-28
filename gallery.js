@@ -6,6 +6,7 @@ const gallery=document.querySelector('#work-gallery')
 const grid=gallery.querySelector('.work-grid')
 const heading=gallery.querySelector('h1')
 let openedFrom
+const assetPath=path=>`${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`
 
 function frame(src, alt, label){
   const wrapper=document.createElement('span')
@@ -16,7 +17,7 @@ function frame(src, alt, label){
   const image=document.createElement('img')
   image.width=1920;image.height=1080;image.loading='lazy';image.decoding='async';image.alt=alt
   image.addEventListener('error',()=>image.replaceWith(placeholder),{once:true})
-  image.src=src
+  image.src=assetPath(src)
   wrapper.append(image)
   return wrapper
 }
@@ -105,7 +106,7 @@ if(project.title === 'Unity Studio – Interactive Guitar Lesson'){
     player.preload='metadata'
     player.width=project.video.width
     player.height=project.video.height
-    player.src=project.video.src
+    player.src=assetPath(project.video.src)
 
     figure.append(label,player)
     content.push(figure)
@@ -129,7 +130,7 @@ if(project.title === 'Unity Studio – Interactive Guitar Lesson'){
     player.preload='metadata'
     player.width=project.video.width
     player.height=project.video.height
-    player.src=project.video.src
+    player.src=assetPath(project.video.src)
 
     figure.append(label,player)
     content.push(figure)

@@ -15,6 +15,7 @@ const images = {
  'left-page':'/left.webp',   // 프로필 및 Selected Works 배경
  'right-page':'/right.webp', // 이력 및 목차 배경
 }
+const assetPath=path=>`${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`
 // ✦ SNS 로고 추가: public에 로고를 넣고 아래 예시의 // 를 지운 뒤 주소를 바꾸세요.
 const socials = [
   // {name:'Instagram', logo:'/instagram.svg', url:'https://www.instagram.com/계정명/'},
@@ -34,10 +35,10 @@ const profile = {name:'김나형', english:'Kim Na Hyeong', birth:'2004.03.12', 
  ['2023.03 – 06','아주대 게임 소학회 TML']]}
 const $=s=>document.querySelector(s)
 const star='<svg width="18" height="22" viewBox="0 0 18 22" aria-hidden="true"><path fill="currentColor" d="M9 0Q10 10 18 11Q10 12 9 22Q8 12 0 11Q8 10 9 0Z"/></svg>'
-$('#social').innerHTML=socials.length?socials.map(s=>`<a href="${s.url}" target="_blank" rel="noopener"><img width="22" height="22" src="${s.logo}" alt="${s.name}"></a>`).join(''):star+star+star
-for(const key of ['cover','disc','left-page','right-page']) document.body.style.setProperty('--'+key,`url("${images[key]}")`)
+$('#social').innerHTML=socials.length?socials.map(s=>`<a href="${s.url}" target="_blank" rel="noopener"><img width="22" height="22" src="${assetPath(s.logo)}" alt="${s.name}"></a>`).join(''):star+star+star
+for(const key of ['cover','disc','left-page','right-page']) document.body.style.setProperty('--'+key,`url("${assetPath(images[key])}")`)
 $('#cover').classList.toggle('printed',images.printedCover)
-$('.profile').innerHTML=`<h2>Profile</h2><img width="413" height="531" src="${images.portrait}" alt="${profile.name}">
+$('.profile').innerHTML=`<h2>Profile</h2><img width="413" height="531" src="${assetPath(images.portrait)}" alt="${profile.name}">
  <div><div class="name">${profile.name}<span>${profile.english}</span></div><span class="birth">${profile.birth}</span></div>
  <div>P. <a href="tel:${profile.phone.replaceAll(' ','')}">${profile.phone}</a><br>E. <a href="mailto:${profile.email}">${profile.email}</a></div>`
 $('.bio').innerHTML=`<div class="education"><h2>Education</h2><div>${profile.Education.map(([school,date])=>`<div>${school}${date ? `<small>${date}</small>` : ''}</div>`).join('')}</div></div>
