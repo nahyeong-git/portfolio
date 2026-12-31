@@ -56,8 +56,12 @@ export const tracks = [
 
     //패키지 디자인
     { title:'Package Design', 
-      cover:'',
-      beforeLink:[], 
+      cover:'/projects/package-cover.webp',
+      beforeLink:[
+        {src:'/projects/package-1.webp', alt:'Package Design 상세 이미지'},
+        {src:'/projects/package-2.webp', alt:'Package Design 상세 이미지'},
+        {src:'/projects/package-3.webp', alt:'Package Design 상세 이미지'}
+      ], 
       link:null, 
       afterLink:[] },
   ] },

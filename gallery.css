@@ -65,8 +65,19 @@ body:has(#project-dialog[open]){overflow:hidden}
 .project-bar button{flex:0 0 44px;height:44px;font:400 1.85rem/1 var(--sans);background:none;color:var(--gallery-muted)}
 .project-bar button:is(:hover,:focus-visible){color:var(--gallery-ink)}
 .project-scroll{overflow:auto;overscroll-behavior:contain;min-height:0;padding:clamp(12px,3vw,38px);flex:1}
-.project-scroll .work-frame{background:var(--project-placeholder);color:var(--gallery-muted)}
-.project-scroll .work-frame img{object-fit:contain}
+/* ✦ 상세 이미지 원본 비율 유지 */
+.project-scroll .work-frame{
+  aspect-ratio:auto;
+  background:var(--project-placeholder);
+  color:var(--gallery-muted);
+}
+
+.project-scroll .work-frame img{
+  display:block;
+  width:100%;
+  height:auto;
+  object-fit:contain;
+}
 .project-scroll .work-frame+.work-frame{margin-top:0px}
 /* ✦ 프로젝트 실행 링크 */
 .project-link{
