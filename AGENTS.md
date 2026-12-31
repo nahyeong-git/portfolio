@@ -1,6 +1,6 @@
 ## 이 앱
 2027 디자인 포트폴리오 Kim Nahyeong. 검은 배경의 Portfolio 앨범을 펼쳐 프로필과 이력, 세 트랙을 본다. 모바일 세로에서는 프로필과 이력을 한 장씩 본다.
-표지, CD, 좌우 내지 이미지, SNS와 프로필은 main.js 상단의 주석에서 교체한다. 이력과 디자인 도구는 텍스트로 편집한다. 표지는 paint.py, 내지와 푸른빛 CD는 booklet.py로 만들었다. CD의 하얀 별빛은 그림에 포함되어 있다.
+표지, CD, 좌우 내지 이미지, SNS와 프로필은 main.js 상단의 주석에서 교체한다. 커버가 보일 때 CD가 천천히 회전하고 커버를 열면 멈춘다. 이력과 디자인 도구는 텍스트로 편집한다. 표지는 paint.py, 내지와 푸른빛 CD는 booklet.py로 만들었다. CD의 하얀 별빛은 그림에 포함되어 있다.
 style.css 상단에서 글꼴과 굵기를 설정한다. 내지 산세리프는 Pretendard Variable로 통일하고 Selected Works에는 Cormorant Garamond를 사용한다.
 목차 왼쪽에는 Selected Works 타이포만, 오른쪽에는 산세리프 목록만 표시한다. 하단 문구는 표지의 Click to open만 사용한다.
 트랙 선택 후 CD가 나오고 Artwork, Technical Projects, Experience 갤러리로 이동한다. 04·05 트랙은 projects.js에 주석 처리했다. 각 갤러리는 두 열이고, 작품을 누르면 상세 이미지와 링크를 세로로 보는 팝업이 열린다.
