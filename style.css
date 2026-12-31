@@ -33,7 +33,10 @@ main{--size:min(71svh,42vw);height:100svh;display:grid;place-items:center;overfl
 main[data-page="0"]{--size:min(61svh,58vw)}
 #album{width:var(--size);aspect-ratio:1;position:relative;container-type:inline-size;perspective:240cqw;transform:translateX(44%);transition:transform var(--turn),width var(--turn);pointer-events:none}
 [data-page="0"] #album{transform:translateX(-19%)}
-.disc{position:absolute;top:2%;left:16%;width:96%;aspect-ratio:1;border-radius:50%;background:var(--disc) center/cover;transition:transform var(--turn);box-shadow:0 0 1px #fff;pointer-events:auto;cursor:pointer}
+.disc{position:absolute;top:2%;left:16%;width:96%;aspect-ratio:1;border-radius:50%;transition:transform var(--turn);box-shadow:0 0 1px #fff;pointer-events:auto;cursor:pointer}
+.disc::before{content:'';position:absolute;inset:0;border-radius:50%;background:var(--disc) center/cover;animation:disc-spin 14s linear infinite;animation-play-state:paused}
+@keyframes disc-spin{to{transform:rotate(360deg)}}
+[data-page="0"] .disc::before{animation-play-state:running}
 .disc i{position:absolute;inset:34%;border-radius:50%;background:radial-gradient(
   circle,
   #02060c 0 3%,
