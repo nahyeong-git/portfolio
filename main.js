@@ -43,7 +43,7 @@ $('.profile').innerHTML=`<h2>Profile</h2>
   <div class="profile-contact">P. <a href="tel:${profile.phone.replaceAll(' ','')}">${profile.phone}</a><br>E. <a href="mailto:${profile.email}">${profile.email}</a></div>`
 $('.bio').innerHTML=`<div class="education"><h2>Education</h2><div>${profile.Education.map(([school,date])=>`<div>${school}${date ? `<small>${date}</small>` : ''}</div>`).join('')}</div></div>
  <div class="skills">
- <h2>Skills</h2><div class="tools"><div><b>Programming</b>C, Python</div><div><b>Dev Tools</b>VS Code, Git</div><div><b>Design Tools</b><span>Blender, Substance&nbsp;Painter, Photoshop, After Effects Illustrator, Premiere&nbsp;Pro, Figma</span></div></div></div>
+ <h2>Skills</h2><div class="tools"><div><b>Programming</b>C, Python</div><div><b>Dev Tools</b>VS Code, Git</div><div><b>Design Tools</b><span>Blender, Substance&nbsp;Painter, Photoshop<br>After Effects, Illustrator, Figma</span></div></div></div>
  <div class="experience"><h2>Experience</h2><div>${profile.Experience.map(([date,work])=>`<div><span>${date}</span><span>${work}</span></div>`).join('')}</div></div>`
 $('nav').innerHTML=tracks.map(({title},i)=>`<a href="#track-${i+1}"><span>0${i+1}.</span><em>${title}</em><b aria-hidden="true">✧</b></a>`).join('')
 let page=0,timer,activeTrack=0
